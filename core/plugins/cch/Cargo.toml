@@ -1,0 +1,41 @@
+[package]
+name = "awm-plugin-cch"
+description = "The cch plugin: serves harness@1 over Claude Code sessions as `harness-cc`."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "cch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cch"
+path = "src/main.rs"
+
+[dependencies]
+awm-plugin-sdk = { path = "../../sdk/0.4.0/awm-plugin-sdk" }
+awm-procs = { path = "../../crates/awm-procs" }
+awm-projects = { path = "../../crates/awm-projects" }
+awm-sight = { path = "../../crates/awm-sight" }
+awm-proto = { path = "../../sdk/0.4.0/awm-proto" }
+awm-plan = { path = "../../crates/awm-plan" }
+awm-harness = { path = "../../sdk/0.4.0/awm-harness", default-features = false, features = ["claude", "hooks"] }
+anyhow.workspace = true
+awm-statecheck = { path = "../../crates/awm-statecheck" }
+chrono.workspace = true
+clap.workspace = true
+libc.workspace = true
+regex = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

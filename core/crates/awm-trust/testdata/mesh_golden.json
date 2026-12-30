@@ -1,0 +1,78 @@
+{
+  "key": {
+    "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "public": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg"
+  },
+  "hello": {
+    "node": "maple",
+    "plugin": "search",
+    "to": "journal",
+    "op": "call",
+    "ts": 1765500000,
+    "nonce": "ZGVmZ2hpamtsbW5vcHFycw",
+    "sig": "YA7sSpgpWC-KuTHo8UApowIC-scteqxnAum8dfRE0T24szHqCxf58PZSWRLGsr7G95yGuL1BJvMQZ8O_62BhAw",
+    "mesh": 1,
+    "body": "{\"tool\":\"journal\",\"verb\":\"get\",\"args\":{\"id\":7,\"note\":\"café\"}}",
+    "signed_text": "awm-mesh/1\nmaple\nsearch\njournal\ncall\n1765500000\nZGVmZ2hpamtsbW5vcHFycw\n84936415db463c4c907012b85c84891d2362cc85153564d4a75d660fc344f2a4"
+  },
+  "chain": {
+    "nodes": {
+      "maple": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+      "banyan": "Q83AI9ItX54QfRoGk0V9NdHRDrfSHHIRkvVvXeQGZdM"
+    },
+    "seeds": {
+      "maple": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+      "banyan": "AgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICE"
+    },
+    "links": [
+      {
+        "token": "awmid1.maple.ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+        "prev": null,
+        "signer": "maple",
+        "holder": "maple/scope",
+        "audience": "scope",
+        "audience_node": "banyan",
+        "identity": {
+          "node": "maple",
+          "session": "cc00000000000000000000000000000000",
+          "trust": "trusted",
+          "name": "café/x",
+          "holder": "scope",
+          "via": [],
+          "expires": 1765500300
+        },
+        "iat": 1765500000,
+        "exp": 1765500300,
+        "sig": "P7YbCDzJqKq-mBMEq5gB2arGf70y13FhSVF7PeLZJmrzLJWYNYWBFDySOKQIKVzVXcIuu73LgVLmkhNrZkocCw"
+      },
+      {
+        "token": "awmid1.maple.ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+        "prev": "9298f6e0eb4dddd3d28387232ba466d936985aad4bfac2b5e2ca111f4035fab4",
+        "signer": "banyan",
+        "holder": "banyan/scope",
+        "audience": "journal",
+        "audience_node": "alder",
+        "identity": {
+          "node": "maple",
+          "session": "cc00000000000000000000000000000000",
+          "trust": "trusted",
+          "name": "café/x",
+          "holder": "scope",
+          "via": [],
+          "expires": 1765500300
+        },
+        "iat": 1765500010,
+        "exp": 1765500200,
+        "sig": "zOtnpAU2V-mWn6DvWoEqkz_BcZ9x2JkFoUU063nqieMnJ_m72bXbqKYxaNcZIqSd-qyVA0m9IBJ4PUpcu2s3Ag"
+      }
+    ],
+    "hashes": [
+      "9298f6e0eb4dddd3d28387232ba466d936985aad4bfac2b5e2ca111f4035fab4",
+      "c5771af771b40b89331236753edc2bf7d4388782acf99c73d9f37da4f646d3b8"
+    ],
+    "from_node": "banyan",
+    "caller": "banyan/scope",
+    "callee": "alder/journal",
+    "now": 1765500100
+  }
+}

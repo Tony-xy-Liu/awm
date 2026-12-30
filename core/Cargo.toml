@@ -1,0 +1,75 @@
+[workspace]
+resolver = "2"
+# crates/* and plugins/*, as one glob: cargo reads a glob that matches nothing as a literal
+# path, so a separate "plugins/*" fails while core/plugins is empty or missing.
+members = ["[cp]*/*"]
+# A core plugin with no service, such as dashboard, holds no crate. Each SDK release under sdk/
+# is a frozen copy that plugins pin by path (scripts/sdk-release.sh), never a member.
+exclude = ["plugins/dashboard", "sdk"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+serde_yaml = "0.9"
+toml = "0.8"
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio-tungstenite = "0.26"
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+mime_guess = "2"
+libc = "0.2"
+tempfile = "3"
+base64 = "0.22"
+rusqlite = { version = "0.41", features = ["bundled"] }
+# The room crypto, the suite the tether how-to names: spake2 0.4, HKDF-SHA256, ChaCha20-Poly1305.
+spake2 = "0.4"
+hkdf = "0.12"
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+sha1 = "0.10"
+hex = "0.4"
+rand = "0.9"
+async-trait = "0.1"
+# social: chat and mail. All rustls.
+twilight-gateway = { version = "0.16", default-features = false, features = ["rustls-webpki-roots", "zlib-stock"] }
+twilight-http = { version = "0.16", default-features = false, features = ["rustls-webpki-roots", "decompression"] }
+twilight-model = "0.16"
+twilight-util = { version = "0.16", features = ["builder"] }
+async-imap = { version = "0.10", default-features = false, features = ["runtime-tokio"] }
+tokio-rustls = "0.26"
+webpki-roots = "0.26"
+mail-parser = "0.9"
+urlencoding = "2"
+
+awm-proto = { path = "crates/awm-proto" }
+awm-gateway = { path = "crates/awm-gateway" }
+awm-mcp = { path = "crates/awm-mcp" }
+awm-cli = { path = "crates/awm-cli" }
+awm-rollout = { path = "crates/awm-rollout" }
+awm-trust = { path = "crates/awm-trust" }
+awm-edge = { path = "crates/awm-edge" }
+awm-pycompat = { path = "crates/awm-pycompat" }
+awm-store = { path = "crates/awm-store" }
+awm-embed = { path = "crates/awm-embed" }
+awm-icons = { path = "crates/awm-icons" }
+awm-index = { path = "crates/awm-index" }
+awm-plugin-telemetry = { path = "plugins/telemetry" }
+
+[profile.release]
+opt-level = 3
+# No LTO: it re-optimised every dependency once per binary at link, about 45 minutes a build.
+strip = true

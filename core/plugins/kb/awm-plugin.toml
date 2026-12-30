@@ -1,0 +1,144 @@
+# kb: awm's knowledge base. One process serves the journal and search tools, with the transcript
+# verbs on journal, and holds each search source in its own LanceDB database under
+# services/kb/lance/<source>/.
+[plugin]
+name = "kb"
+version = "0.1.0"
+exclusive = true
+
+[[service]]
+name = "kb"
+path = "."
+run = "run.sh"
+
+[[tool]]
+name = "journal"
+node = true
+major = 1
+level = "public"
+verbs = [
+    "ack", "addenda", "brief_edit", "brief_history", "brief_read", "brief_set", "cache_get",
+    "cache_private", "cache_push", "cache_query", "edit",
+    "fetch", "history", "inbox", "journal_get", "journal_query", "lineage", "lineage_import",
+    "note_read", "post", "precedent_import", "reads", "render", "retag", "session_parent",
+    "tag_add", "tag_edit", "tag_list", "tag_receive", "transcript_prune", "transcript_query",
+    "transcript_restore", "transcript_runs", "transcript_search", "transcript_status",
+    "transcript_sweep", "vectors",
+]
+
+# The standby node's copies of other journals face the other nodes' kb, never an agent.
+[tool.verb.cache_get]
+user = false
+
+[tool.verb.cache_private]
+user = false
+
+[tool.verb.cache_push]
+user = false
+
+[tool.verb.cache_query]
+user = false
+
+# The archive's upkeep faces plugins, and never another node.
+[tool.verb.transcript_prune]
+user = false
+level = "local"
+
+[tool.verb.transcript_query]
+user = false
+
+[tool.verb.transcript_restore]
+user = false
+level = "local"
+
+[tool.verb.transcript_runs]
+user = false
+level = "local"
+
+[tool.verb.transcript_sweep]
+user = false
+level = "local"
+
+# Session vectors face Houston, which places alike sessions side by side.
+[tool.verb.vectors]
+user = false
+
+[[tool]]
+name = "search"
+major = 1
+implements = ["search@1"]
+level = "public"
+verbs = ["get", "icons", "judge", "judgements", "query", "sources", "status"]
+
+# The icon search faces Houston, whose tool `exhibits` offers it to agents.
+[tool.verb.icons]
+user = false
+
+# A private search asks the operator in the calling session's name.
+[tool.verb.get]
+identity = true
+
+[tool.verb.query]
+identity = true
+
+[needs]
+secrets = []
+network = []
+platform = ["linux"]
+
+[[calls]]
+tool = "scope"
+verbs = ["resolve"]
+soft = true
+
+[[calls]]
+tool = "reflection"
+emits = ["sessions"]
+verbs = ["list_other", "message", "start_other"]
+soft = true
+
+[[calls]]
+tool = "zotero"
+verbs = ["items"]
+soft = true
+
+# The trilium source reads the vault on this node.
+[[calls]]
+tool = "trilium"
+verbs = ["note_get", "note_search"]
+soft = true
+
+# Each harness's live sessions, so the sweep keeps what a process holds. Platform tells which is which.
+[[calls]]
+contract = "harness@1"
+verbs = ["live_session_ids", "platform"]
+soft = true
+
+[[calls]]
+tool = "journal"
+verbs = ["cache_get", "cache_private", "cache_push", "cache_query", "tag_list", "tag_receive"]
+soft = true
+
+# The operator's approval of a private search.
+[[calls]]
+tool = "operations"
+verbs = ["approval_get", "approval_request", "approval_wait", "keys"]
+soft = true
+
+[[calls]]
+tool = "search"
+verbs = ["get", "query", "sources"]
+soft = true
+
+# The seats' occupants, for `AWM_KB_STANDING_REVEAL`.
+[[calls]]
+tool = "channel"
+verbs = ["list"]
+soft = true
+
+# The guide's plugin list.
+[[calls]]
+tool = "gateway"
+emits = ["awm/plugins", "awm/services"]
+verbs = ["plugins"]
+soft = true
